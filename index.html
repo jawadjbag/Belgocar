@@ -241,6 +241,34 @@
 .booking-submit:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
 @media(max-width:560px){.booking-slots{grid-template-columns:repeat(4,minmax(0,1fr))}.booking-slot span{min-height:44px;font-size:11px}.booking-step{min-width:23px;height:23px}}
 @media(max-width:350px){.booking-slots{grid-template-columns:repeat(3,minmax(0,1fr))}.booking-person-fields{grid-template-columns:1fr}}
+/* Responsive : rendez-vous accessibles sur téléphone, tablette et ordinateur. */
+.booking,.booking-details,.booking-form,.booking-schedule{min-width:0}
+.booking-day-nav button{width:44px;height:44px;display:grid;place-items:center}
+.booking-day-face{min-height:110px}
+.booking-purposes label span{min-height:44px;display:flex;align-items:center;font-size:12px}
+.booking-slot span{min-height:44px}
+@media(min-width:901px) and (max-width:1249px){.booking-days{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.booking-intro{align-self:start}.booking-day-face{min-height:112px}}
+@media(max-width:560px){
+ .booking{padding:12px;gap:14px}
+ .booking-details{width:100%;overflow:hidden}
+ .booking-form{padding:0 12px 16px}
+ .booking-days{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .booking-day-face{min-height:100px;border-radius:12px;padding:8px 3px}
+ .booking-day-face .day-name,.booking-day-face .day-month{font-size:12px}
+ .booking-day-face .day-number{font-size:30px}
+ .booking-day-header{gap:8px}
+ .booking-day-header small{font-size:11px;line-height:1.4}
+ .booking-slots{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .booking-slot span{min-height:46px;font-size:13px}
+ .booking-fields{grid-template-columns:1fr}
+ .booking-fields input,.booking-fields select,.booking-fields textarea{font-size:16px;min-height:48px}
+ .booking-fields label,.booking-schedule legend,.booking-purposes legend{font-size:13px}
+ .booking-disclaimer{font-size:11px}
+ .booking-submit{min-height:50px}
+}
+@media(max-width:350px){.booking-days{grid-template-columns:repeat(2,minmax(0,1fr))}.booking-day-face{min-height:96px}.booking-slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.booking-day-face,.booking-slot span,.booking-summary-caret{transition:none}}
 </style>
 <style>.example-note{display:block;font-size:11px;line-height:1.5;color:#8c919b;margin-top:15px}.review-source-link{display:inline-block;color:#ef1e26;font-weight:700;font-size:12px;margin-top:7px}</style></head>
 <body>
@@ -480,7 +508,7 @@
       <button type="button" data-query="rdv">Prendre RDV</button><button type="button" data-query="adresse">Nous trouver</button><button type="button" data-query="stock">Nos voitures</button><button type="button" data-query="contact">Parler à l'équipe</button>
     </div>
     <form class="assistant-input" id="assistantInput"><label for="assistantText" class="sr-only">Votre question</label><input id="assistantText" autocomplete="off" maxlength="240" placeholder="Posez votre question…" required><button type="submit" aria-label="Envoyer la question">➤</button></form>
-    <div class="assistant-disclaimer">Assistant de démonstration · réponses automatiques. Avatar provisoire.</div>
+    <div class="assistant-disclaimer">Réponses automatiques · Contactez notre équipe pour une demande personnalisée.</div>
   </section>
   <button class="assistant-launcher" id="assistantToggle" type="button" aria-label="Ouvrir le chat Belgocar" aria-expanded="false" aria-controls="assistantPanel">
     <span class="assistant-nudge">Une question ?</span><span class="assistant-avatar"><img src="assets/v4-chat-avatar.webp" alt=""></span><span class="assistant-launcher-dot" aria-hidden="true">?</span>
