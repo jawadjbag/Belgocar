@@ -209,7 +209,27 @@
 .booking-step{display:inline-grid;place-items:center;min-width:25px;height:25px;margin-right:5px;border-radius:8px;background:#fff0f1;color:var(--red2);font-size:10px;font-weight:900;vertical-align:middle}
 .booking-schedule{min-width:0;border:0;border-top:1px solid var(--line);margin:16px 0 0;padding:0}
 .booking-schedule legend{font-size:12px;font-weight:800;padding:0 6px 0 0}
-.booking-date-fields,.booking-person-fields{margin-top:9px}
+.booking-person-fields{margin-top:9px}
+.booking-day-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 10px}
+.booking-day-header strong{display:block;font-size:13px;font-weight:800;color:var(--text)}
+.booking-day-header small{display:block;margin-top:3px;color:var(--muted);font-size:11px;font-weight:600}
+.booking-day-nav{display:flex;gap:6px;flex-shrink:0}
+.booking-day-nav button{width:38px;height:38px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--text);font-size:25px;line-height:1;cursor:pointer}
+.booking-day-nav button:hover:not(:disabled){border-color:var(--red2);color:var(--red2)}
+.booking-day-nav button:disabled{opacity:.35;cursor:not-allowed}
+.booking-days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.booking-day{position:relative;cursor:pointer;min-width:0}
+.booking-day input{position:absolute;opacity:0;width:1px;height:1px}
+.booking-day-face{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-height:105px;border:1px solid #e3e7eb;border-radius:13px;background:#f8f9fb;color:var(--text);padding:10px 4px;transition:background .15s,border-color .15s,box-shadow .15s}
+.booking-day-face .day-name{font-size:11px;font-weight:700;text-transform:capitalize;color:#656d78}
+.booking-day-face .day-number{font-size:30px;font-weight:900;line-height:1;letter-spacing:-.05em}
+.booking-day-face .day-month{font-size:11px;font-weight:700;color:#656d78;text-transform:capitalize}
+.booking-day:hover .booking-day-face{border-color:var(--red2)}
+.booking-day input:checked+.booking-day-face{background:var(--red2);border-color:var(--red2);color:#fff;box-shadow:0 6px 16px rgba(238,28,37,.2)}
+.booking-day input:checked+.booking-day-face .day-name,.booking-day input:checked+.booking-day-face .day-month{color:#fff}
+.booking-day input:focus-visible+.booking-day-face,.booking-day-nav button:focus-visible{outline:2px solid var(--red2);outline-offset:2px}
+@media(min-width:1250px){.booking-days{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:350px){.booking-day-face{min-height:96px}.booking-day-face .day-number{font-size:26px}}
 .booking-slot-hint{margin:11px 0 7px;font-size:11px;color:#4b5563;line-height:1.45}
 .booking-slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
 .booking-slot{position:relative;cursor:pointer;min-width:0}
@@ -364,9 +384,14 @@
       </fieldset>
       <fieldset class="booking-schedule">
         <legend><span class="booking-step">02</span> Choisissez votre date et votre heure</legend>
-        <div class="booking-fields booking-date-fields">
-          <label class="booking-wide">Date souhaitée *<input name="date" id="bookingDate" type="date" required aria-describedby="bookingSlotHint"></label>
+        <div class="booking-day-header">
+          <div><strong>Jour souhaité</strong><small id="bookingDayRange" aria-live="polite"></small></div>
+          <div class="booking-day-nav">
+            <button type="button" id="bookingPrevDays" aria-label="Jours précédents" disabled>‹</button>
+            <button type="button" id="bookingNextDays" aria-label="Jours suivants">›</button>
+          </div>
         </div>
+        <div id="bookingDays" class="booking-days" role="group" aria-label="Choisir le jour souhaité"></div>
         <p id="bookingSlotHint" class="booking-slot-hint" aria-live="polite">Sélectionnez une date pour afficher les heures proposées.</p>
         <div id="bookingSlots" class="booking-slots" role="group" aria-label="Heure souhaitée"></div>
         <p class="booking-disclaimer">Créneaux indicatifs, en heure belge. Ils ne représentent pas les disponibilités réelles et doivent être confirmés par Belgocar.</p>
@@ -487,7 +512,12 @@ document.getElementById("reviewNext")?.addEventListener("click",()=>showReview(1
 /* Créneaux souhaités uniquement : horaires provisoires, pas de calendrier partagé. */
 const bookingDetails=document.getElementById("bookingDetails");
 const bookingForm=document.getElementById("bookingForm");
-const bookingDate=document.getElementById("bookingDate");
+const bookingDays=document.getElementById("bookingDays");
+const bookingDayRange=document.getElementById("bookingDayRange");
+const bookingPrevDays=document.getElementById("bookingPrevDays");
+const bookingNextDays=document.getElementById("bookingNextDays");
+let bookingPage=0;
+const bookingDayCount=6;
 const bookingSlots=document.getElementById("bookingSlots");
 const bookingSlotHint=document.getElementById("bookingSlotHint");
 const bookingSubmit=document.getElementById("bookingSubmit");
@@ -508,9 +538,39 @@ function bookingHours(date){
  }
  return result;
 }
+function bookingDatePage(page){
+ const dates=[], cursor=new Date(bookingNow().date+"T12:00:00Z");
+ let skipped=0;
+ while(dates.length<bookingDayCount){
+  const date=cursor.toISOString().slice(0,10);
+  if(bookingHours(date).length){
+   if(skipped<page*bookingDayCount)skipped++;
+   else dates.push(date);
+  }
+  cursor.setUTCDate(cursor.getUTCDate()+1);
+ }
+ return dates;
+}
+function renderBookingDays(){
+ const dates=bookingDatePage(bookingPage);
+ bookingDays.replaceChildren();
+ const format=(date,opts)=>new Intl.DateTimeFormat("fr-BE",{...opts,timeZone:"UTC"}).format(new Date(date+"T12:00:00Z"));
+ bookingDayRange.textContent=format(dates[0],{day:"numeric",month:"short"})+" – "+format(dates[dates.length-1],{day:"numeric",month:"short",year:"numeric"});
+ bookingPrevDays.disabled=bookingPage===0;
+ for(const date of dates){
+  const label=document.createElement("label");label.className="booking-day";
+  const input=document.createElement("input");input.type="radio";input.name="date";input.value=date;input.required=true;
+  input.setAttribute("aria-label",format(date,{weekday:"long",day:"numeric",month:"long",year:"numeric"}));
+  const face=document.createElement("span");face.className="booking-day-face";face.setAttribute("aria-hidden","true");
+  for(const [cls,value] of [["day-name",format(date,{weekday:"short"})],["day-number",String(Number(date.slice(-2)))],["day-month",format(date,{month:"short"})]]){
+   const el=document.createElement("span");el.className=cls;el.textContent=value;face.append(el);
+  }
+  label.append(input,face);bookingDays.append(label);
+ }
+ updateBookingSlots();
+}
 function updateBookingSlots(){
- bookingDate.min=bookingNow().date;
- const date=bookingDate.value, hours=bookingHours(date);
+ const date=bookingForm.querySelector('input[name="date"]:checked')?.value||"", hours=bookingHours(date);
  bookingSlots.replaceChildren();
  bookingSubmit.disabled=true;
  if(!date){bookingSlotHint.textContent="Sélectionnez une date pour afficher les heures proposées.";return;}
@@ -523,9 +583,11 @@ function updateBookingSlots(){
   label.append(input,span);bookingSlots.append(label);
  }
 }
-bookingDate.addEventListener("change",updateBookingSlots);
+bookingDays.addEventListener("change",updateBookingSlots);
+bookingPrevDays.addEventListener("click",()=>{if(bookingPage>0){bookingPage--;renderBookingDays();}});
+bookingNextDays.addEventListener("click",()=>{bookingPage++;renderBookingDays();});
 bookingSlots.addEventListener("change",()=>{bookingSubmit.disabled=!bookingForm.querySelector('input[name="heure"]:checked');});
-updateBookingSlots();
+renderBookingDays();
 function revealBooking(){
  bookingDetails.open=true;
  document.getElementById("atelier-rdv")?.scrollIntoView({behavior:"smooth",block:"start"});
@@ -542,7 +604,7 @@ bookingForm.addEventListener("submit",e=>{
  if(!bookingHours(String(d.get("date")||"")).includes(d.get("heure"))){
   updateBookingSlots();
   bookingSlotHint.textContent="Ce créneau n'est plus proposé. Veuillez en choisir un autre.";
-  bookingDate.focus();return;
+  bookingDays.querySelector('input:checked')?.focus();return;
  }
  const date=String(d.get("date")).split("-").reverse().join("/");
  const message=["Bonjour l’équipe Belgocar,","","Je souhaite prendre rendez-vous.","",
