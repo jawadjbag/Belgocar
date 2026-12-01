@@ -202,6 +202,25 @@
 .assistant-disclaimer{font-size:9px;color:#8a929d;background:#fff;text-align:center;padding:0 10px 10px}
 @media(max-width:900px){.booking{grid-template-columns:1fr;padding:18px}.booking-intro{padding:8px 5px}.booking-intro h2{font-size:29px}.booking-proof,.booking-contact{margin-top:13px}.access-bar{flex-wrap:wrap}.access-content{flex-basis:calc(100% - 68px)}.access-link{margin-left:auto}}
 @media(max-width:560px){.booking{gap:14px;padding:15px;border-radius:16px}.booking-intro h2{font-size:26px;margin:9px 0 10px}.booking-intro p{font-size:11.5px;line-height:1.5}.booking-proof{font-size:10px;gap:8px}.booking-contact{font-size:11px}.booking-summary{min-height:73px;padding:12px}.booking-summary-icon{width:36px;height:36px;font-size:18px}.booking-summary strong{font-size:13px}.booking-summary small{font-size:9px}.booking-form{padding:0 12px 14px}.booking-fields{grid-template-columns:1fr 1fr;gap:10px}.booking-purposes label span{font-size:10px;padding:7px 10px}.access-bar{gap:10px;padding:13px 14px}.access-content strong{font-size:11.5px}.access-content span{font-size:10px}.access-icon{font-size:25px}.access-roads{margin-left:32px}.access-link{padding:8px 12px;font-size:10px}.assistant-widget{right:13px;bottom:78px}.assistant-avatar{width:54px;height:54px}.assistant-nudge{font-size:10px;padding:8px 11px}.assistant-panel{bottom:66px;width:calc(100vw - 26px);max-height:min(460px,calc(100dvh - 174px))}}
+/* Rendez-vous : reprends les couleurs et les composants Belgocar. */
+.booking{align-items:start}
+.booking-intro{align-self:center}
+.booking-summary-icon svg{width:24px;height:24px}
+.booking-step{display:inline-grid;place-items:center;min-width:25px;height:25px;margin-right:5px;border-radius:8px;background:#fff0f1;color:var(--red2);font-size:10px;font-weight:900;vertical-align:middle}
+.booking-schedule{min-width:0;border:0;border-top:1px solid var(--line);margin:16px 0 0;padding:0}
+.booking-schedule legend{font-size:12px;font-weight:800;padding:0 6px 0 0}
+.booking-date-fields,.booking-person-fields{margin-top:9px}
+.booking-slot-hint{margin:11px 0 7px;font-size:11px;color:#4b5563;line-height:1.45}
+.booking-slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.booking-slot{position:relative;cursor:pointer;min-width:0}
+.booking-slot input{position:absolute;opacity:0;width:1px;height:1px}
+.booking-slot span{display:grid;place-items:center;min-height:40px;padding:4px;border:1px solid var(--line);border-radius:9px;background:#fbfcfd;font-size:12px;font-weight:700;color:#394150;transition:background .15s,border-color .15s}
+.booking-slot:hover span{border-color:var(--red2)}
+.booking-slot input:checked+span{background:var(--red2);border-color:var(--red2);color:white}
+.booking-slot input:focus-visible+span{outline:2px solid var(--red2);outline-offset:2px}
+.booking-submit:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+@media(max-width:560px){.booking-slots{grid-template-columns:repeat(4,minmax(0,1fr))}.booking-slot span{min-height:44px;font-size:11px}.booking-step{min-width:23px;height:23px}}
+@media(max-width:350px){.booking-slots{grid-template-columns:repeat(3,minmax(0,1fr))}.booking-person-fields{grid-template-columns:1fr}}
 </style>
 <style>.example-note{display:block;font-size:11px;line-height:1.5;color:#8c919b;margin-top:15px}.review-source-link{display:inline-block;color:#ef1e26;font-weight:700;font-size:12px;margin-top:7px}</style></head>
 <body>
@@ -212,7 +231,7 @@
       <a class="active" href="#accueil">Accueil</a>
       <a href="#vehicules">Nos véhicules</a>
       <a href="#apropos">Notre expertise</a>
-      <a href="#atelier-rdv">RDV atelier</a>
+      <a href="#atelier-rdv">Rendez-vous</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="top-actions">
@@ -225,9 +244,9 @@
     <a href="#accueil">Accueil <span>→</span></a>
     <a href="#vehicules">Nos véhicules <span>→</span></a>
     <a href="#apropos">Notre expertise <span>→</span></a>
-    <a href="#atelier-rdv">RDV atelier <span>→</span></a>
+    <a href="#atelier-rdv">Rendez-vous <span>→</span></a>
     <a href="#contact">Contact <span>→</span></a>
-    <a class="btn small" href="#atelier-rdv">Rendez-vous atelier →</a>
+    <a class="btn small" href="#atelier-rdv">Prendre rendez-vous →</a>
   </nav>
 </header>
 <main class="section" id="accueil">
@@ -318,38 +337,53 @@
     
 <section class="booking section-space" id="atelier-rdv" aria-labelledby="booking-title">
   <div class="booking-intro">
-    <div class="booking-kicker">L'ATELIER BELGOCAR · ENTRETIEN & MÉCANIQUE</div>
-    <h2 id="booking-title">On s'occupe de votre voiture.<br><span>Vous gardez l'esprit tranquille.</span></h2>
-    <p>Une révision à prévoir, un bruit à vérifier ou une intervention à organiser ? Décrivez-nous votre besoin et notre équipe revient vers vous pour convenir d'un rendez-vous.</p>
-    <div class="booking-proof"><span>✓ Demande sans engagement</span><span>✓ Réponse personnalisée</span></div>
+    <div class="booking-kicker">BELGOCAR · SHOWROOM & ATELIER</div>
+    <h2 id="booking-title">Votre prochain rendez-vous.<br><span>Au moment qui vous convient.</span></h2>
+    <p>Envie de découvrir un véhicule, d'obtenir un devis ou de faire entretenir votre voiture ? Choisissez votre motif, votre jour et votre heure de préférence. Notre équipe vous confirme le rendez-vous.</p>
+    <div class="booking-proof"><span>✓ Demande sans engagement</span><span>✓ Confirmation par notre équipe</span></div>
     <div class="booking-contact"><span>Vous préférez en parler ?</span> <a href="tel:+32470934501">0470 93 45 01 ↗</a></div>
   </div>
-  <details class="booking-details" id="bookingDetails">
+  <details class="booking-details" id="bookingDetails" open>
     <summary class="booking-summary">
-      <span class="booking-summary-icon">↗</span>
-      <span><strong>Planifier mon passage à l'atelier</strong><small>Entretien, diagnostic, mécanique ou carrosserie</small></span>
+      <span class="booking-summary-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg></span>
+      <span><strong>Prendre rendez-vous</strong><small>Choisissez le motif et votre créneau souhaité.</small></span>
       <span class="booking-summary-caret" aria-hidden="true">⌄</span>
     </summary>
     <form class="booking-form" id="bookingForm">
       <fieldset class="booking-purposes">
-        <legend>De quoi avez-vous besoin ?</legend>
-        <label><input type="radio" name="motif" value="Entretien / révision" checked required><span>Entretien / révision</span></label>
+        <legend><span class="booking-step">01</span> Quel est le motif de votre rendez-vous ?</legend>
+        <label><input type="radio" name="motif" value="Visite d'un véhicule" checked required><span>Visite d'un véhicule</span></label>
+        <label><input type="radio" name="motif" value="Essai routier"><span>Essai routier</span></label>
+        <label><input type="radio" name="motif" value="Demande de devis"><span>Devis</span></label>
+        <label><input type="radio" name="motif" value="Entretien / révision"><span>Entretien / révision</span></label>
         <label><input type="radio" name="motif" value="Diagnostic"><span>Diagnostic</span></label>
         <label><input type="radio" name="motif" value="Réparation mécanique"><span>Mécanique</span></label>
         <label><input type="radio" name="motif" value="Carrosserie"><span>Carrosserie</span></label>
+        <label><input type="radio" name="motif" value="Reprise d'un véhicule"><span>Reprise</span></label>
         <label><input type="radio" name="motif" value="Autre demande"><span>Autre</span></label>
       </fieldset>
-      <div class="booking-fields">
-        <label>Votre nom *<input name="nom" placeholder="Nom et prénom" autocomplete="name" required maxlength="100"></label>
-        <label>Téléphone *<input name="telephone" type="tel" placeholder="04XX XX XX XX" autocomplete="tel" required maxlength="30"></label>
-        <label>Votre email *<input name="email" type="email" placeholder="vous@exemple.be" autocomplete="email" required maxlength="150"></label>
-        <label>Votre véhicule <input name="vehicule" placeholder="Ex. BMW Série 3 · 2021" maxlength="100"></label>
-        <label>Date souhaitée <input name="date" id="bookingDate" type="date"></label>
-        <label>Votre disponibilité <select name="moment"><option value="Flexible">Flexible</option><option value="Matin">Le matin</option><option value="Après-midi">L'après-midi</option></select></label>
-        <label class="booking-wide">Un mot pour l'équipe <textarea name="description" rows="2" maxlength="1200" placeholder="Un voyant allumé, une révision à programmer, un bruit inhabituel…"></textarea></label>
-      </div>
-      <button class="btn booking-submit" type="submit">Préparer ma demande <span class="arrow" aria-hidden="true">→</span></button>
-      <p class="booking-disclaimer" id="bookingFeedback" role="status">Votre messagerie s'ouvrira avec votre demande préremplie. Envoyez l'email pour la transmettre ; le rendez-vous sera confirmé par l'équipe.</p>
+      <fieldset class="booking-schedule">
+        <legend><span class="booking-step">02</span> Choisissez votre date et votre heure</legend>
+        <div class="booking-fields booking-date-fields">
+          <label class="booking-wide">Date souhaitée *<input name="date" id="bookingDate" type="date" required aria-describedby="bookingSlotHint"></label>
+        </div>
+        <p id="bookingSlotHint" class="booking-slot-hint" aria-live="polite">Sélectionnez une date pour afficher les heures proposées.</p>
+        <div id="bookingSlots" class="booking-slots" role="group" aria-label="Heure souhaitée"></div>
+        <p class="booking-disclaimer">Créneaux indicatifs, en heure belge. Ils ne représentent pas les disponibilités réelles et doivent être confirmés par Belgocar.</p>
+      </fieldset>
+      <fieldset class="booking-schedule">
+        <legend><span class="booking-step">03</span> Vos coordonnées</legend>
+        <div class="booking-fields booking-person-fields">
+          <label>Votre nom *<input name="nom" placeholder="Nom et prénom" autocomplete="name" required maxlength="100"></label>
+          <label>Téléphone *<input name="telephone" type="tel" placeholder="04XX XX XX XX" autocomplete="tel" required maxlength="30"></label>
+          <label>Votre email *<input name="email" type="email" placeholder="vous@exemple.be" autocomplete="email" required maxlength="150"></label>
+          <label>Véhicule concerné <input name="vehicule" placeholder="Marque, modèle ou référence" maxlength="100"></label>
+          <label class="booking-wide">Un mot pour l'équipe <textarea name="description" rows="2" maxlength="1200" placeholder="Précisez votre demande ou le véhicule qui vous intéresse…"></textarea></label>
+        </div>
+      </fieldset>
+      <button class="btn booking-submit" type="submit" id="bookingSubmit" disabled>Préparer ma demande <span class="arrow" aria-hidden="true">→</span></button>
+      <p class="booking-disclaimer" id="bookingFeedback" role="status">Votre messagerie s'ouvrira avec votre demande préremplie. Envoyez l'email pour la transmettre ; le rendez-vous sera confirmé par notre équipe.</p>
+      <noscript><p class="booking-disclaimer">Activez JavaScript pour sélectionner une heure, ou appelez le 0470 93 45 01.</p></noscript>
     </form>
   </details>
 </section>
@@ -408,7 +442,7 @@
 <footer class="footer">
   <div class="wrap row">
     <a class="footer-logo" href="#accueil"><img src="assets/v4-logo.webp" alt="Belgocar"></a>
-    <div class="footer-links"><a href="#vehicules">Nos véhicules</a><a href="#apropos">Notre expertise</a><a href="#contact">Contact</a><a href="https://www.autoscout24.be/fr/professional/belgocar" target="_blank" rel="noopener noreferrer">AutoScout24</a></div>
+    <div class="footer-links"><a href="#vehicules">Nos véhicules</a><a href="#apropos">Notre expertise</a><a href="#atelier-rdv">Rendez-vous</a><a href="#contact">Contact</a><a href="https://www.autoscout24.be/fr/professional/belgocar" target="_blank" rel="noopener noreferrer">AutoScout24</a></div>
   </div>
 </footer>
 <div class="mobile-actions"><a href="tel:+32470934501">Appeler</a><a href="https://www.autoscout24.be/fr/professional/belgocar" target="_blank" rel="noopener noreferrer">Voir les voitures</a></div>
@@ -416,7 +450,7 @@
 <div class="assistant-widget" id="assistantWidget">
   <section class="assistant-panel" id="assistantPanel" aria-label="Assistant virtuel Belgocar" hidden>
     <div class="assistant-header"><img class="assistant-face" src="assets/v4-chat-avatar.webp" alt="Avatar fictif de l'assistant"><div><strong>Votre assistant Belgocar</strong><span>Assistant virtuel · réponses rapides</span></div><button id="assistantClose" type="button" aria-label="Fermer la discussion">×</button></div>
-    <div class="assistant-messages" id="assistantMessages" role="log" aria-live="polite"><div class="assistant-bubble assistant-bot">Bonjour 👋 Besoin d'un rendez-vous à l'atelier, d'un itinéraire ou d'un renseignement sur nos voitures ? Je peux vous orienter.</div></div>
+    <div class="assistant-messages" id="assistantMessages" role="log" aria-live="polite"><div class="assistant-bubble assistant-bot">Bonjour 👋 Besoin d'un rendez-vous, d'un itinéraire ou d'un renseignement sur nos voitures ? Je peux vous orienter.</div></div>
     <div class="assistant-quick" id="assistantQuick" aria-label="Questions fréquentes">
       <button type="button" data-query="rdv">Prendre RDV</button><button type="button" data-query="adresse">Nous trouver</button><button type="button" data-query="stock">Nos voitures</button><button type="button" data-query="contact">Parler à l'équipe</button>
     </div>
@@ -450,33 +484,75 @@ function showReview(step){
 document.getElementById("reviewPrev")?.addEventListener("click",()=>showReview(-1));
 document.getElementById("reviewNext")?.addEventListener("click",()=>showReview(1));
 
-/* Rendez-vous : email préparé côté navigateur, aucune réservation non confirmée. */
+/* Créneaux souhaités uniquement : horaires provisoires, pas de calendrier partagé. */
 const bookingDetails=document.getElementById("bookingDetails");
 const bookingForm=document.getElementById("bookingForm");
 const bookingDate=document.getElementById("bookingDate");
-if(bookingDate){const now=new Date(), local=new Date(now.getTime()-now.getTimezoneOffset()*60000);bookingDate.min=local.toISOString().slice(0,10);}
-function revealBooking(){
-  if(bookingDetails)bookingDetails.open=true;
-  document.getElementById("atelier-rdv")?.scrollIntoView({behavior:"smooth",block:"start"});
+const bookingSlots=document.getElementById("bookingSlots");
+const bookingSlotHint=document.getElementById("bookingSlotHint");
+const bookingSubmit=document.getElementById("bookingSubmit");
+const bookingConfig={days:[1,2,3,4,5,6],start:9*60,end:18*60,step:30,timeZone:"Europe/Brussels"};
+function bookingNow(){
+ const parts=new Intl.DateTimeFormat("en-GB",{timeZone:bookingConfig.timeZone,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+ const val=Object.fromEntries(parts.map(p=>[p.type,p.value]));
+ return {date:val.year+"-"+val.month+"-"+val.day,minutes:Number(val.hour)*60+Number(val.minute)};
 }
-document.querySelectorAll('a[href="#atelier-rdv"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();history.replaceState(null,"","#atelier-rdv");revealBooking();}));
-if(location.hash==="#atelier-rdv"){bookingDetails.open=true;}
-bookingForm?.addEventListener("submit",e=>{
-  e.preventDefault();if(!bookingForm.reportValidity())return;
-  const d=new FormData(bookingForm);
-  const message=["Bonjour l’équipe Belgocar,","","Je souhaite organiser un passage à l’atelier.","",
-    "Type de demande : "+d.get("motif"),
-    "Nom : "+d.get("nom"),
-    "Téléphone : "+d.get("telephone"),
-    "Email : "+d.get("email"),
-    "Véhicule : "+(d.get("vehicule")||"À préciser"),
-    "Date souhaitée : "+(d.get("date")||"À convenir"),
-    "Moment : "+d.get("moment"),
-    "Description : "+(d.get("description")||"Aucun détail supplémentaire"),
-    "","Pouvez-vous me recontacter pour confirmer la disponibilité ?","Merci."].join("\n");
-  const link="mailto:info@belgocar.be?subject="+encodeURIComponent("Demande de rendez-vous atelier — "+d.get("nom"))+"&body="+encodeURIComponent(message);
-  document.getElementById("bookingFeedback").textContent="Votre messagerie va s'ouvrir. Envoyez le message pour transmettre la demande ; le rendez-vous n'est pas encore confirmé.";
-  window.location.href=link;
+function bookingHours(date){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return [];
+ const now=bookingNow(), weekday=new Date(date+"T12:00:00Z").getUTCDay();
+ if(date<now.date||!bookingConfig.days.includes(weekday))return [];
+ const result=[];
+ for(let m=bookingConfig.start;m<bookingConfig.end;m+=bookingConfig.step){
+  if(date===now.date&&m<=now.minutes)continue;
+  result.push(String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"));
+ }
+ return result;
+}
+function updateBookingSlots(){
+ bookingDate.min=bookingNow().date;
+ const date=bookingDate.value, hours=bookingHours(date);
+ bookingSlots.replaceChildren();
+ bookingSubmit.disabled=true;
+ if(!date){bookingSlotHint.textContent="Sélectionnez une date pour afficher les heures proposées.";return;}
+ if(!hours.length){bookingSlotHint.textContent="Aucune heure proposée pour cette date. Choisissez un autre jour ou contactez notre équipe.";return;}
+ bookingSlotHint.textContent="Sélectionnez une heure souhaitée (à confirmer).";
+ for(const hour of hours){
+  const label=document.createElement("label");label.className="booking-slot";
+  const input=document.createElement("input");input.type="radio";input.name="heure";input.value=hour;input.required=true;
+  const span=document.createElement("span");span.textContent=hour;
+  label.append(input,span);bookingSlots.append(label);
+ }
+}
+bookingDate.addEventListener("change",updateBookingSlots);
+bookingSlots.addEventListener("change",()=>{bookingSubmit.disabled=!bookingForm.querySelector('input[name="heure"]:checked');});
+updateBookingSlots();
+function revealBooking(){
+ bookingDetails.open=true;
+ document.getElementById("atelier-rdv")?.scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.querySelectorAll('a[href="#atelier-rdv"]').forEach(a=>a.addEventListener("click",e=>{
+ e.preventDefault();history.replaceState(null,"","#atelier-rdv");
+ if(a.classList.contains("atelier-cta-overlay")){const service=bookingForm.querySelector('input[value="Entretien / révision"]');if(service)service.checked=true;}
+ revealBooking();
+}));
+if(location.hash==="#atelier-rdv")bookingDetails.open=true;
+bookingForm.addEventListener("submit",e=>{
+ e.preventDefault();if(!bookingForm.reportValidity())return;
+ const d=new FormData(bookingForm);
+ if(!bookingHours(String(d.get("date")||"")).includes(d.get("heure"))){
+  updateBookingSlots();
+  bookingSlotHint.textContent="Ce créneau n'est plus proposé. Veuillez en choisir un autre.";
+  bookingDate.focus();return;
+ }
+ const date=String(d.get("date")).split("-").reverse().join("/");
+ const message=["Bonjour l’équipe Belgocar,","","Je souhaite prendre rendez-vous.","",
+ "Motif : "+d.get("motif"),"Date souhaitée : "+date,"Heure souhaitée (heure belge) : "+d.get("heure"),
+ "Nom : "+d.get("nom"),"Téléphone : "+d.get("telephone"),"Email : "+d.get("email"),
+ "Véhicule : "+(d.get("vehicule")||"À préciser"),"Description : "+(d.get("description")||"Aucun détail supplémentaire"),
+ "","Pouvez-vous me confirmer le créneau ou me proposer une autre heure ?","Merci."].join("\n");
+ const link="mailto:info@belgocar.be?subject="+encodeURIComponent("Demande de rendez-vous — "+d.get("motif"))+"&body="+encodeURIComponent(message);
+ document.getElementById("bookingFeedback").textContent="Votre messagerie va s'ouvrir. Envoyez le message pour transmettre la demande ; le rendez-vous n'est pas encore confirmé.";
+ window.location.href=link;
 });
 /* Chat de démonstration purement local, sans backend et sans fausse disponibilité humaine. */
 const panel=document.getElementById("assistantPanel");
@@ -496,8 +572,8 @@ const mapsUrl="https://www.google.com/maps/dir/?api=1&destination=Leuvensesteenw
 function answerChat(input){
  const q=String(input).trim().toLowerCase();if(!q)return;
  bubble(input,"user");
- if(/rdv|rendez|entretien|atelier|mécan|repar|répar|diagnos|carrosserie|revision|révision/.test(q))
-   bubble("Préparez votre demande pour l'atelier en moins d'une minute. Notre équipe vous recontactera pour fixer le créneau.","bot","Ouvrir le formulaire ↗","#atelier-rdv");
+ if(/rdv|rendez|entretien|atelier|mécan|repar|répar|diagnos|carrosserie|revision|révision|devis|essai|visite|reprise/.test(q))
+   bubble("Choisissez le motif de votre rendez-vous, la date et l'heure souhaitées. Notre équipe vous confirmera le créneau.","bot","Ouvrir le formulaire ↗","#atelier-rdv");
  else if(/adresse|localis|trouver|venir|route|itin|e40|ring|zaventem|accès|acces/.test(q))
    bubble("Retrouvez-nous au Leuvensesteenweg 246, 1932 Zaventem, près du Ring R0 et de l'E40.","bot","Lancer l'itinéraire ↗",mapsUrl);
  else if(/voitur|stock|véhicul|vehicul|acheter|prix|bmw|audi|occasion/.test(q))
